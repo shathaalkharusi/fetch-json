@@ -24,3 +24,20 @@ async function getJson(url) {
 const urls = [API + "/posts/1", API + "/posts/999999", API + "/posts/2"];
 
 // your code
+async function loadOrNull(url){
+  try {
+    const data = await getJson(url);
+    return data;
+    
+  } catch (error) {
+    return null;
+    
+  }
+}
+ async function loadMany() {
+  const results = await Promise.all(urls.map(url => loadOrNull(url)));
+  const loaded = results.filter(result => result !== null).length;
+  console.log("Loaded " + loaded +" of "+ results.length);
+
+}
+loadMany();

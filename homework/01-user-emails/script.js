@@ -12,3 +12,11 @@
 const API = "https://jsonplaceholder.typicode.com";
 
 // your code
+async function userEmails(){
+    const response = await fetch(API + "/users");
+    const users = await response.json(); 
+    console.log(users.length);
+    const emails= users.map(e => e.email).slice(0, 3);
+    console.log(emails.join(", "));
+}
+userEmails();

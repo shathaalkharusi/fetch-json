@@ -19,3 +19,17 @@ function buildUrl(base, params) {
 }
 
 // your code
+async function buildAndLoad() {
+  const url = buildUrl(API + "/todos", {
+    userId: 2,
+    completed: true,
+    _limit: 3,
+  });
+
+  const response = await fetch(url);
+  const todos = await response.json();
+
+  console.log(todos.length);
+  console.log(todos.every(t => t.completed));
+}
+buildAndLoad();
